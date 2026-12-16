@@ -1,0 +1,26 @@
+{
+  "_note": "AutogenAI results that drafts may quote. Vendor claims from AutogenAI's own case studies, read 5.12.2026. A draft line that quotes a number from here must name the customer keyword in the same line. Do not quote the Twin Training 241% (it is versus a target, not a win rate).",
+  "points": [
+    {
+      "id": "construction",
+      "keywords": ["construction"],
+      "numbers": [75, 147, 9, 1, 2],
+      "text": "One of the world's largest construction companies went from 75 to 147 bids in about 9 months, winning 1 in 2.",
+      "source": "https://autogenai.com/wp-content/uploads/2024/09/The-Worlds-Largest-Construction-Company-Achieves-Their-Best-Financial-Year-on-Record.pdf"
+    },
+    {
+      "id": "serco",
+      "keywords": ["serco"],
+      "numbers": [85, 4],
+      "text": "Serco: 85% time savings, 4x faster writing.",
+      "source": "https://www.casestudies.com/company/autogenai/case-study/with-autogenai-organizations-are-unlocking-unprecedented-levels-of-efficiency"
+    },
+    {
+      "id": "peers",
+      "keywords": ["jacobs", "atkins"],
+      "numbers": [],
+      "text": "Jacobs and Atkins are AutogenAI customers (named on the AutogenAI homepage and logo wall).",
+      "source": "https://www.autogenai.com"
+    }
+  ]
+}

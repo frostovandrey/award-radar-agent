@@ -1,0 +1,13 @@
+cache/
+__pycache__/
+.env
+crm/.env
+crm/out/
+connectors/.env
+connectors/out/
+connectors/in/
+output/feedback/
+output/*/feedback/
+output/archive/
+output/*-tampered.md
+output/**/hubspot-*-companies.csv

@@ -1,0 +1,73 @@
+company,ch_number,name,title,email,source,as_of
+Softcat Plc,02174990,Sample Person 1,Head of Bids,sample.person1@example.com,SAMPLE,2026-12-10
+Softcat Plc,02174990,Sample Person 2,Bid Manager,sample.person2@example.com,SAMPLE,2026-12-10
+Softcat Plc,02174990,Sample Person 3,Bid Writer,sample.person3@example.com,SAMPLE,2026-12-10
+Softcat Plc,02174990,Sample Person 4,Senior Bid Writer,sample.person4@example.com,SAMPLE,2026-12-10
+Softcat Plc,02174990,Sample Person 5,Bid Coordinator,sample.person5@example.com,SAMPLE,2026-12-10
+Softcat Plc,02174990,Sample Person 6,Tender Coordinator,sample.person6@example.com,SAMPLE,2026-12-10
+Softcat Plc,02174990,Sample Person 7,Proposal Manager,sample.person7@example.com,SAMPLE,2026-12-10
+Softcat Plc,02174990,Sample Person 8,Bid Director,sample.person8@example.com,SAMPLE,2026-12-10
+Softcat Plc,02174990,Sample Person 9,Head of Bids,sample.person9@example.com,SAMPLE,2026-12-10
+Softcat Plc,02174990,Sample Person 10,Bid Manager,sample.person10@example.com,SAMPLE,2026-12-10
+Softcat Plc,02174990,Sample Person 11,Bid Writer,sample.person11@example.com,SAMPLE,2026-12-10
+Softcat Plc,02174990,Sample Person 12,Senior Bid Writer,sample.person12@example.com,SAMPLE,2026-12-10
+Softcat Plc,02174990,Sample Person 13,Bid Coordinator,sample.person13@example.com,SAMPLE,2026-12-10
+Softcat Plc,02174990,Sample Person 14,Tender Coordinator,sample.person14@example.com,SAMPLE,2026-12-10
+Softcat Plc,02174990,Sample Person 15,Proposal Manager,sample.person15@example.com,SAMPLE,2026-12-10
+Softcat Plc,02174990,Sample Person 16,Bid Director,sample.person16@example.com,SAMPLE,2026-12-10
+Softcat Plc,02174990,Sample Person 17,Head of Bids,sample.person17@example.com,SAMPLE,2026-12-10
+Softcat Plc,02174990,Sample Person 18,Account Manager,sample.person18@example.com,SAMPLE,2026-12-10
+Phoenix Software Limited,02548628,Sample Person 19,Head of Bids,sample.person19@example.com,SAMPLE,2026-12-10
+Phoenix Software Limited,02548628,Sample Person 20,Bid Manager,sample.person20@example.com,SAMPLE,2026-12-10
+Phoenix Software Limited,02548628,Sample Person 21,Bid Writer,sample.person21@example.com,SAMPLE,2026-12-10
+Phoenix Software Limited,02548628,Sample Person 22,Senior Bid Writer,sample.person22@example.com,SAMPLE,2026-12-10
+Phoenix Software Limited,02548628,Sample Person 23,Bid Coordinator,sample.person23@example.com,SAMPLE,2026-12-10
+Phoenix Software Limited,02548628,Sample Person 24,Tender Coordinator,sample.person24@example.com,SAMPLE,2026-12-10
+Phoenix Software Limited,02548628,Sample Person 25,Proposal Manager,sample.person25@example.com,SAMPLE,2026-12-10
+Phoenix Software Limited,02548628,Sample Person 26,Bid Director,sample.person26@example.com,SAMPLE,2026-12-10
+Phoenix Software Limited,02548628,Sample Person 27,Head of Bids,sample.person27@example.com,SAMPLE,2026-12-10
+Phoenix Software Limited,02548628,Sample Person 28,Bid Manager,sample.person28@example.com,SAMPLE,2026-12-10
+Phoenix Software Limited,02548628,Sample Person 29,Bid Writer,sample.person29@example.com,SAMPLE,2026-12-10
+Phoenix Software Limited,02548628,Sample Person 30,Senior Bid Writer,sample.person30@example.com,SAMPLE,2026-12-10
+Phoenix Software Limited,02548628,Sample Person 31,Bid Coordinator,sample.person31@example.com,SAMPLE,2026-12-10
+Phoenix Software Limited,02548628,Sample Person 32,Account Manager,sample.person32@example.com,SAMPLE,2026-12-10
+WSP UK Limited,01383511,Sample Person 33,Head of Bids,sample.person33@example.com,SAMPLE,2026-12-10
+WSP UK Limited,01383511,Sample Person 34,Bid Manager,sample.person34@example.com,SAMPLE,2026-12-10
+WSP UK Limited,01383511,Sample Person 35,Bid Writer,sample.person35@example.com,SAMPLE,2026-12-10
+WSP UK Limited,01383511,Sample Person 36,Senior Bid Writer,sample.person36@example.com,SAMPLE,2026-12-10
+WSP UK Limited,01383511,Sample Person 37,Bid Coordinator,sample.person37@example.com,SAMPLE,2026-12-10
+WSP UK Limited,01383511,Sample Person 38,Tender Coordinator,sample.person38@example.com,SAMPLE,2026-12-10
+WSP UK Limited,01383511,Sample Person 39,Proposal Manager,sample.person39@example.com,SAMPLE,2026-12-10
+WSP UK Limited,01383511,Sample Person 40,Bid Director,sample.person40@example.com,SAMPLE,2026-12-10
+AECOM Ltd,01846493,Sample Person 41,Head of Bids,sample.person41@example.com,SAMPLE,2026-12-10
+AECOM Ltd,01846493,Sample Person 42,Bid Manager,sample.person42@example.com,SAMPLE,2026-12-10
+AECOM Ltd,01846493,Sample Person 43,Bid Writer,sample.person43@example.com,SAMPLE,2026-12-10
+AECOM Ltd,01846493,Sample Person 44,Senior Bid Writer,sample.person44@example.com,SAMPLE,2026-12-10
+AECOM Ltd,01846493,Sample Person 45,Bid Coordinator,sample.person45@example.com,SAMPLE,2026-12-10
+AECOM Ltd,01846493,Sample Person 46,Tender Coordinator,sample.person46@example.com,SAMPLE,2026-12-10
+AECOM Ltd,01846493,Sample Person 47,Proposal Manager,sample.person47@example.com,SAMPLE,2026-12-10
+AECOM Ltd,01846493,Sample Person 48,Bid Director,sample.person48@example.com,SAMPLE,2026-12-10
+AECOM Ltd,01846493,Sample Person 49,Head of Bids,sample.person49@example.com,SAMPLE,2026-12-10
+AECOM Ltd,01846493,Sample Person 50,Estimator,sample.person50@example.com,SAMPLE,2026-12-10
+Ove Arup & Partners Limited,01312453,Sample Person 51,Head of Bids,sample.person51@example.com,SAMPLE,2026-12-10
+Ove Arup & Partners Limited,01312453,Sample Person 52,Bid Manager,sample.person52@example.com,SAMPLE,2026-12-10
+Ove Arup & Partners Limited,01312453,Sample Person 53,Bid Writer,sample.person53@example.com,SAMPLE,2026-12-10
+Ove Arup & Partners Limited,01312453,Sample Person 54,Senior Bid Writer,sample.person54@example.com,SAMPLE,2026-12-10
+Ove Arup & Partners Limited,01312453,Sample Person 55,Bid Coordinator,sample.person55@example.com,SAMPLE,2026-12-10
+CIVICA UK LIMITED,01628868,Sample Person 56,Head of Bids,sample.person56@example.com,SAMPLE,2026-12-10
+CIVICA UK LIMITED,01628868,Sample Person 57,Bid Manager,sample.person57@example.com,SAMPLE,2026-12-10
+CIVICA UK LIMITED,01628868,Sample Person 58,Bid Writer,sample.person58@example.com,SAMPLE,2026-12-10
+CIVICA UK LIMITED,01628868,Sample Person 59,Senior Bid Writer,sample.person59@example.com,SAMPLE,2026-12-10
+CIVICA UK LIMITED,01628868,Sample Person 60,Bid Coordinator,sample.person60@example.com,SAMPLE,2026-12-10
+CIVICA UK LIMITED,01628868,Sample Person 61,Tender Coordinator,sample.person61@example.com,SAMPLE,2026-12-10
+Insight Direct (UK) Ltd,02579852,Sample Person 62,Sales Director,sample.person62@example.com,SAMPLE,2026-12-10
+Mott MacDonald Limited,01243967,Sample Person 63,Head of Bids,sample.person63@example.com,SAMPLE,2026-12-10
+Mott MacDonald Limited,01243967,Sample Person 64,Bid Manager,sample.person64@example.com,SAMPLE,2026-12-10
+Mott MacDonald Limited,01243967,Sample Person 65,Bid Writer,sample.person65@example.com,SAMPLE,2026-12-10
+Mott MacDonald Limited,01243967,Sample Person 66,Senior Bid Writer,sample.person66@example.com,SAMPLE,2026-12-10
+Mott MacDonald Limited,01243967,Sample Person 67,Bid Coordinator,sample.person67@example.com,SAMPLE,2026-12-10
+Mott MacDonald Limited,01243967,Sample Person 68,Tender Coordinator,sample.person68@example.com,SAMPLE,2026-12-10
+Mott MacDonald Limited,01243967,Sample Person 69,Proposal Manager,sample.person69@example.com,SAMPLE,2026-12-10
+Mott MacDonald Limited,01243967,Sample Person 70,Bid Director,sample.person70@example.com,SAMPLE,2026-12-10
+Mott MacDonald Limited,01243967,Sample Person 71,Head of Bids,sample.person71@example.com,SAMPLE,2026-12-10
+Mott MacDonald Limited,01243967,Sample Person 72,Bid Manager,sample.person72@example.com,SAMPLE,2026-12-10

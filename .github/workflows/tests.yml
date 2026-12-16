@@ -1,0 +1,17 @@
+# On every push: unit tests, the sample pipeline, the number check, and proof that the check catches a changed number.
+name: tests
+on:
+  push: {}
+  workflow_dispatch: {}
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python run_all.py --tests
+      - run: python verify_briefs.py
+      - name: the tamper demo must fail the check
+        run: if python verify_briefs.py --tamper-demo; then exit 1; fi

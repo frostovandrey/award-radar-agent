@@ -1,0 +1,61 @@
+company,ch_number,tier,band,fit,timing,size,est_bids,writers_est_model,bid_team_headcount,site_visits_30d,intent_surge,hiring_bid_roles_90d,holdout,meetings,outcome,seats_sold,amount_gbp,close_date,loss_reason,source
+Softcat Plc,02174990,A,large,87.3,100.0,79.8,216.6,19,17,14,1,1,0,3,won,11,48400,2026-09-23,,SAMPLE
+Phoenix Software Limited,02548628,A,large,86.8,90.9,75.2,192.0,16,13,3,0,0,0,0,open,,,,,SAMPLE
+WSP UK Limited,01383511,A,mid,89.3,100.0,52.8,78.0,7,8,22,1,0,0,3,won,5,22000,2026-05-06,,SAMPLE
+AECOM Ltd,01846493,A,mid,88.5,97.6,52.8,79.0,7,9,9,1,1,0,1,lost,,,2026-10-20,No reply after demo,SAMPLE
+CIVICA UK LIMITED,01628868,A,mid,83.5,95.3,52.8,75.6,7,6,18,1,3,0,4,won,6,26400,2026-07-12,,SAMPLE
+Ove Arup & Partners Limited,01312453,A,mid,88.0,91.2,48.6,70.1,6,5,7,0,2,1,0,lost,,,2026-04-11,Bid volume too low,SAMPLE
+Mott MacDonald Limited,01243967,A,mid,92.0,94.8,37.6,44.9,4,10,11,1,1,0,4,won,2,8800,2026-06-23,,SAMPLE
+CDW,02465350,A,mid,84.9,85.7,48.6,63.0,6,,0,0,0,0,4,won,4,17600,2026-10-08,,SAMPLE
+Arcadis Consulting (UK) Limited,02212959,A,mid,88.0,89.3,37.6,46.7,4,,0,0,0,0,1,lost,,,2026-10-11,Bid volume too low,SAMPLE
+Insight Direct (UK) Ltd,02579852,A,mid,84.7,77.2,52.8,79.1,7,,1,0,3,0,0,lost,,,2026-10-18,No budget this year,SAMPLE
+Constellia Public Limited,08664789,B,mid,83.5,81.0,43.6,51.1,5,,0,0,3,0,1,lost,,,2026-04-19,No budget this year,SAMPLE
+SPECIALIST COMPUTER CENTRES PLC,01428210,B,mid,84.5,83.6,37.6,39.4,4,,18,0,0,0,0,lost,,,2026-08-21,Bid volume too low,SAMPLE
+XMA Ltd,02051703,B,mid,83.3,82.6,37.6,41.4,4,,0,0,0,0,2,lost,,,2026-11-26,Built in-house with a general AI tool,SAMPLE
+Boxxe,02109168,B,mid,84.4,76.9,37.6,46.7,4,,16,0,0,0,2,open,,,,,SAMPLE
+Morgan Sindall Construction and Infrastructure Ltd,04273754,B,small,79.2,87.8,29.8,25.1,3,,0,0,3,1,0,won,1,4400,2026-05-12,,SAMPLE
+Ridge and Partners LLP,OC309402,B,mid,84.8,74.7,37.6,40.2,4,,0,0,1,1,0,lost,,,2026-08-03,No budget this year,SAMPLE
+Bell Group Limited,SC114142,B,mid,77.2,73.8,43.6,50.0,5,,0,0,0,0,0,lost,,,2026-07-23,Built in-house with a general AI tool,SAMPLE
+Computacenter (UK) Limited,01584718,B,small,82.4,79.0,29.8,27.4,3,,6,0,1,0,2,won,3,13200,2026-09-12,,SAMPLE
+TetraTech,01959704,B,small,78.6,80.9,29.8,24.9,3,,0,0,2,0,0,lost,,,2026-03-03,Bid volume too low,SAMPLE
+Beardwell Construction Limited,02099533,B,small,83.4,85.7,18.8,15.6,2,,18,0,1,1,0,lost,,,2026-09-15,Bid volume too low,SAMPLE
+Oracle Corporation UK Limited,01782505,B,small,88.6,80.1,18.8,19.4,2,,15,0,3,0,4,won,1,4400,2026-04-11,,SAMPLE
+Capgemini,00943935,B,small,81.1,77.2,29.8,28.0,3,,0,1,0,0,2,won,3,13200,2026-04-09,,SAMPLE
+Dell Corporation Limited,02081369,B,small,82.5,75.5,29.8,31.5,3,,0,0,0,1,0,lost,,,2026-08-09,Bid volume too low,SAMPLE
+Gartner UK Limited,02266016,B,small,81.3,76.4,29.8,26.2,3,,0,0,0,0,2,won,2,8800,2026-08-21,,SAMPLE
+Alexander Mann Solutions Ltd,02073305,B,small,79.8,77.7,29.8,25.4,3,,3,0,0,0,1,lost,,,2026-10-19,No reply after demo,SAMPLE
+Microsoft Limited,01624297,B,small,83.1,82.7,18.8,13.2,2,,0,0,0,0,1,open,,,,,SAMPLE
+PA CONSULTING SERVICES LIMITED,00414220,B,small,83.3,82.1,18.8,17.0,2,,6,1,0,0,2,open,,,,,SAMPLE
+VODAFONE LIMITED,01471587,B,small,84.2,80.9,18.8,14.4,2,,0,0,0,0,2,won,2,8800,2026-07-01,,SAMPLE
+ACCENTURE (UK) LIMITED,04757301,B,small,77.7,87.3,18.8,20.9,2,,15,0,0,0,0,lost,,,2026-05-26,Built in-house with a general AI tool,SAMPLE
+Hays Specialist Recruitment Limited,00975677,B,small,78.2,76.8,29.8,32.1,3,,16,1,0,0,1,open,,,,,SAMPLE
+D A Languages Ltd,06207784,C,small,73.5,91.7,18.8,12.6,2,,7,0,0,0,0,open,,,,,SAMPLE
+ID MEDICAL GROUP LIMITED,03829536,C,small,73.4,91.5,18.8,15.5,2,,0,0,0,0,1,open,,,,,SAMPLE
+Ashurst Perkins Coie UK LLP,OC330252,C,mid,73.6,74.4,37.6,39.6,4,,0,0,2,0,3,won,2,8800,2026-10-03,,SAMPLE
+Reed Specialist Recruitment t/a Consultancy+,06903140,C,small,80.2,73.3,29.8,29.0,3,,0,0,0,0,2,won,3,13200,2026-11-02,,SAMPLE
+Academia Ltd,04771037,C,mid,79.0,68.4,37.6,42.1,4,,14,0,3,0,2,won,2,8800,2026-09-23,,SAMPLE
+Axis CLC Solutions Ltd,01230435,C,small,74.2,88.5,18.8,23.8,2,,0,0,1,0,2,won,2,8800,2026-07-10,,SAMPLE
+Addleshaw Goddard Llp,00000000,C,small,76.2,85.7,18.8,13.8,2,,0,0,1,0,1,lost,,,2026-10-08,No budget this year,SAMPLE
+British Telecommunications PLC,01800000,C,small,82.7,69.9,29.8,34.2,3,,0,0,0,1,0,lost,,,2026-03-22,Chose incumbent bid tool,SAMPLE
+Gleeds Cost Management Ltd,06472932,C,small,79.1,82.2,18.8,20.4,2,,0,0,1,1,0,lost,,,2026-09-24,No reply after demo,SAMPLE
+CURRIE & BROWN UK LIMITED,01300409,C,small,78.2,83.0,18.8,21.0,2,,0,0,3,0,3,won,1,4400,2026-04-12,,SAMPLE
+Savills (UK) Limited,02605138,C,small,81.0,70.4,29.8,26.9,3,,10,0,1,1,0,won,1,4400,2026-08-25,,SAMPLE
+Access UK limited,02343760,C,small,79.8,80.1,18.8,19.9,2,,14,0,0,1,0,lost,,,2026-04-23,Bid volume too low,SAMPLE
+Turning Point Services Ltd,02166697,C,small,67.0,84.4,29.8,25.0,3,,3,1,0,0,1,open,,,,,SAMPLE
+CGI IT UK Limited,00947968,C,small,81.4,77.1,18.8,18.8,2,,0,1,3,0,4,won,1,4400,2026-05-04,,SAMPLE
+Willmott Dixon Construction Ltd,00768173,C,small,75.8,82.2,18.8,15.4,2,,1,0,3,0,0,open,,,,,SAMPLE
+24x7 Ltd,04142000,C,large,76.6,48.4,76.8,199.0,17,,0,0,2,0,3,won,12,52800,2026-11-05,,SAMPLE
+Stantec UK Limited,01188070,C,small,78.9,78.8,18.8,22.6,2,,0,0,0,0,4,won,2,8800,2026-08-04,,SAMPLE
+SoftwareOne UK limited,06629601,C,small,77.9,78.6,18.8,17.9,2,,0,0,2,1,0,lost,,,2026-09-24,Built in-house with a general AI tool,SAMPLE
+CAPITA BUSINESS SERVICES LTD,02299747,C,small,85.5,71.0,18.8,23.8,2,,7,0,2,0,3,won,2,8800,2026-05-17,,SAMPLE
+WATERMAN ASPEN LIMITED,02203474,C,small,70.6,74.9,29.8,24.6,3,,9,0,0,0,1,lost,,,2026-05-12,No budget this year,SAMPLE
+Sample Bid Co 01,SC000001,B,small,29.6,40.5,64.1,115.7,12,,0,0,0,1,0,lost,,,2026-08-16,Bid volume too low,SAMPLE
+Sample Bid Co 02,SC000002,B,small,29.1,69.0,23.1,27.0,11,,0,0,2,0,2,won,8,35200,2026-07-15,,SAMPLE
+Sample Bid Co 03,SC000003,B,small,61.2,54.3,45.9,32.9,4,,16,0,3,0,2,won,2,8800,2026-04-14,,SAMPLE
+Sample Bid Co 04,SC000004,B,small,26.5,67.1,69.2,84.6,11,,0,1,1,0,4,won,10,44000,2026-07-22,,SAMPLE
+Sample Bid Co 05,SC000005,B,small,56.8,38.8,64.8,103.1,6,,0,0,1,0,0,lost,,,2026-03-22,Bid volume too low,SAMPLE
+Sample Bid Co 06,SC000006,B,large,27.7,38.2,63.4,87.2,7,,0,0,0,0,2,lost,,,2026-11-26,No reply after demo,SAMPLE
+Sample Bid Co 07,SC000007,C,large,56.0,30.4,56.3,94.8,3,,2,0,0,0,2,lost,,,2026-08-05,Bid volume too low,SAMPLE
+Sample Bid Co 08,SC000008,C,large,52.1,64.1,67.2,92.5,2,,12,1,3,1,0,lost,,,2026-08-27,No budget this year,SAMPLE
+Sample Bid Co 09,SC000009,C,small,56.9,63.3,46.9,53.1,3,,0,0,0,0,3,won,2,8800,2026-05-04,,SAMPLE
+Sample Bid Co 10,SC000010,C,large,34.2,50.6,38.2,81.8,8,,6,0,0,0,2,open,,,,,SAMPLE

@@ -1,0 +1,26 @@
+# Started by hand. Fetches new notices and rescores, then attaches the result as a download.
+# It never commits: new numbers are published only after the briefs are rewritten, checked and read by a person.
+name: refresh
+on:
+  workflow_dispatch: {}
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4      # saved notices: the first run downloads 12 months (about an hour)
+        with:
+          path: cache
+          key: notices-${{ github.run_id }}
+          restore-keys: notices-
+      - run: python refresh.py || [ $? -eq 2 ]      # 2 = scored fine, briefs need rewriting
+      - uses: actions/upload-artifact@v4
+        with:
+          name: refreshed-output
+          path: |
+            output
+            docs
