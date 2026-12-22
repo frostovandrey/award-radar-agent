@@ -41,7 +41,7 @@ class Refresh(unittest.TestCase):
         def fake_run(args, timeout=0):
             calls.append(args[0])
             return {"verify_briefs.py": briefs_ok, "crm/hubspot_sync.py": crm_ok}.get(args[0], True), ["ok"]
-        with mock.patch.object(refresh, "run", fake_run), mock.patch.object(refresh, "top3", return_value=(TOP, {"run": meta_run})), \
+        with mock.patch.object(refresh, "run", fake_run), mock.patch.object(refresh, "others", return_value=[]), mock.patch.object(refresh, "top3", return_value=(TOP, {"run": meta_run})), \
                 mock.patch.object(refresh, "brief_companies", return_value=TOP), mock.patch.object(refresh, "git", return_value=mock.Mock(returncode=0, stdout="", stderr="")) as git, \
                 mock.patch.object(refresh.shutil, "copyfile") as self.copy, contextlib.redirect_stdout(io.StringIO()):
             code = refresh.main([flag])

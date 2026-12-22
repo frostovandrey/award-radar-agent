@@ -4,7 +4,7 @@ Standard library only. Online: python fetch_and_score.py --days 30   Offline: ad
 Sends nothing. Only reads public OCDS APIs. Briefs are no longer written here (they come from the skill)."""
 import argparse, csv, json, math, os, re, statistics, sys
 from datetime import datetime, timedelta, timezone
-from collections import defaultdict
+from collections import Counter, defaultdict
 
 FTS_BASE = "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages"
 CF_BASE = "https://www.contractsfinder.service.gov.uk/Published/Notices/OCDS/Search"
@@ -27,7 +27,7 @@ PUBLIC_CLASS = {"BODY_PUBLIC", "REGIONAL_AUTHORITY", "MINISTRY", "NATIONAL_AGENC
 SCHEME_RULE = {"GB-NHS": "nhs", "GB-CHC": "charity", "GB-SC": "charity", "GB-NIC": "charity", "GB-GOR": "public_body", "GB-LAE": "public_body"}
 
 import seller_profile as SP  # noqa: E402
-from data_layer import get, paged, pdate, refresh_all, load_awards, load_open_tenders  # noqa: E402
+from data_layer import CACHE, empty_days, fill_empty_days, get, only_one, paged, pdate, refresh_all, load_awards, load_open_tenders  # noqa: E402
 
 # ---------- ICP ----------
 def load_icp(path):
@@ -60,13 +60,59 @@ def norm_name(n):
     n = re.sub(r"\b(ltd|limited|plc|llp)\b", " ", n)
     return re.sub(r"\s+", "", n)
 
+LEGAL_FORM = re.compile(r"\b(?:limited liability partnership|public limited company|ltd|limited|plc|llp)\b", re.I)
+TWO_FIRMS = re.compile(r"^\W*(?:and|&|\+|with)(?=\W)|\b(?:consorti(?:um|a)|joint venture|jv|(?:in )?partnership with|in association with|on behalf of)\b", re.I)
+TRADING_AS = re.compile(r"[\W_]*\b(?:t/as?|trading (?:as|name))\b", re.I)
+def company_part(name):
+    """The company itself in a supplier name to which a buyer added words: "SOFTCAT LTD - FCA", "WSP UK Ltd MAIN",
+    "X Limited t/a Y" -> the part before "trading as" and up to the legal form. The whole name when nothing was added,
+    or when the extra words may name a second firm (another legal form, "and", consortium, joint venture)."""
+    t = TRADING_AS.search(name)
+    base = name[:t.start()] if t else name
+    if len(norm_name(base)) < 3: return name
+    m = LEGAL_FORM.search(base)
+    if not m: return base
+    head, tail = base[:m.end()], base[m.end():]
+    if not re.search(r"[a-z0-9]", norm_name(tail)) or len(norm_name(head)) < 3: return base
+    return base if LEGAL_FORM.search(tail) or TWO_FIRMS.search(tail) else head
+
+def usual(counter): return min(counter, key=lambda k: (-counter[k], k)) if counter else None  # most frequent; ties by text, so never by order
+
+def shown_name(xs):
+    """The company name to print: the spelling most notices use, capitals ignored. Of its variants one not written all in capitals,
+    if at least a tenth of those notices use one: one odd "Cdw Limited" does not beat fifty "CDW LIMITED"."""
+    seen = Counter(name for _, name in {(x.get("notice"), " ".join(x["supplier"].split())) for x in xs})
+    folded = Counter()
+    for name, n in seen.items(): folded[name.casefold()] += n
+    best = [n for n in seen if n.casefold() == usual(folded)]
+    mixed = [n for n in best if n != n.upper()]
+    if sum(seen[n] for n in mixed) * 10 < sum(seen[n] for n in best): mixed = []
+    return min(mixed or best, key=lambda n: (-seen[n], n))
+
+def link_numbers(rows):
+    """One Companies House number per company name, by majority, whatever the order of the notices.
+    1) A row without a number gets the number its name usually has. Plain names speak first, so a number typed next to a
+       longer name ("X Ltd t/a Y") never replaces the company's own.
+    2) A plain name with a number that usually belongs to another name, while this name has its own usual number: a typing
+       slip by the buyer, so the usual number is used. Otherwise one slip would glue two firms (Phoenix Software and Bytes)."""
+    seen, names = {False: defaultdict(Counter), True: defaultdict(Counter)}, defaultdict(Counter)
+    for x in rows:
+        if x["coh"]:
+            seen[x["extra"]][x["nname"]][x["coh"]] += 1
+            if not x["extra"]: names[x["coh"]][x["nname"]] += 1
+    number = {n: usual(c) for part in (seen[True], seen[False]) for n, c in part.items()}
+    owner = {c: usual(ns) for c, ns in names.items()}
+    for x in rows:
+        if not x["coh"]: x["coh"] = number.get(x["nname"])
+        elif not x["extra"] and owner[x["coh"]] != x["nname"] and owner.get(number[x["nname"]]) == x["nname"]: x["coh"] = number[x["nname"]]
+
 def coh_number(sid, party):
     ident = (party or {}).get("identifier") or {}
     num = ident.get("id") if ident.get("scheme") == "GB-COH" else None
     if not num and str(sid).startswith("GB-COH-"): num = sid[7:]
     if num:
         num = str(num).strip().upper().replace(" ", "")
-        if num.isdigit() and len(num) <= 8: return num.zfill(8)
+        if num.isdigit() and len(num) <= 8: return num.zfill(8) if int(num) else None  # "00000000" is a buyer's filler
         if re.fullmatch(r"[A-Z]{2}\d{6}", num): return num  # e.g. OC, SC, NI prefixes
     return None  # anything else is not a valid Companies House number
 
@@ -161,25 +207,23 @@ def extract(rels, src, rules, excluded):
                 key_for_count = coh or norm_name(name)
                 if hit:
                     excluded[hit[0]][hit[1]].add(key_for_count); continue
-                rows.append(dict(supplier=name, coh=coh, nname=norm_name(name), buyer=buyer, title=t.get("title", ""), cpv=cpv,
+                rows.append(dict(supplier=name, coh=coh, nname=norm_name(company_part(name)), extra=company_part(name) != name, buyer=buyer, title=t.get("title", ""), cpv=cpv,
                                  family=fam, value=val, date=date, end=end, end_source=how, notice=nid, url=url, source=SOURCES[src],
                                  supplier_count=n_sup, framework=n_sup >= FRAMEWORK_MIN_SUPPLIERS, uk=uk_region(party), sme=({"sme": True, "large": False}.get(((party or {}).get("details") or {}).get("scale"))), bids_received=bids_rcv, procedure=procedure, pclass=proc_class(t.get("procurementMethodDetails"), t.get("procurementMethod")) if procedure else "unknown"))
     return rows
 
 def merge(rows):
-    """Merge by Companies House number first, then normalised name. Names seen with a CH number map rows lacking one."""
-    name2coh = {}
-    for x in rows:
-        if x["coh"]: name2coh.setdefault(x["nname"], x["coh"])
+    """Merge by Companies House number first, then normalised name without words added after the legal form (company_part).
+    Names seen with a CH number map rows lacking one."""
+    link_numbers(rows)
     by = defaultdict(list)
-    for x in rows:
-        coh = x["coh"] or name2coh.get(x["nname"])
-        x["coh"] = coh
-        by["coh:" + coh if coh else "name:" + x["nname"]].append(x)
+    for x in rows: by["coh:" + x["coh"] if x["coh"] else "name:" + x["nname"]].append(x)
     # one company, two CH numbers (e.g. Phoenix Software): same normalised name -> one account, both numbers kept (a["cohs"])
+    # only plain names count here: "X Ltd t/a Y" with its own number may be another company, so it stays apart
     byname = defaultdict(list)
     for k, xs in by.items():
-        if k.startswith("coh:"): byname[xs[0]["nname"]].append(k)
+        plain = Counter(x["nname"] for x in xs if not x["extra"])  # the usual name for this number, not a one-off typo
+        if k.startswith("coh:") and plain: byname[usual(plain)].append(k)
     for nn, ks in byname.items():
         if len(ks) > 1:
             ks = sorted(ks)
@@ -270,7 +314,8 @@ def score(by, now, cfg, profile=None, groups=None, tenders=None, open_by_grp=Non
         s12 = sum(1 for v, d in fl.values() if v and d and 0 <= (now - d).days <= 365)
         strategic = any(is_strategic(x["supplier"]) for x in xs)
         sme = None if sme_share is None else bool(sme_share >= 0.6 and not strategic and not l12 > s12 and n12 <= 150)
-        sname = sorted(xs, key=lambda x: x["date"] or now, reverse=True)[0]["supplier"]
+        main = usual(Counter(x["nname"] for x in xs if not x["extra"]) or Counter(x["nname"] for x in xs))
+        sname = shown_name([x for x in xs if x["nname"] == main and not x["extra"]] or [x for x in xs if x["nname"] == main])
         p_st = strat_bonus if strategic else 0
         fit = round(min(100.0, (p_aw + p_val + p_buy + p_la + p_uk + p_gr) * 100 / wsum + p_st), 1)
         # timing: re-tender
@@ -352,7 +397,7 @@ def score(by, now, cfg, profile=None, groups=None, tenders=None, open_by_grp=Non
         if open_t: signal += f"; open tender, closes {open_t[0]['deadline']:%Y-%m-%d} (+{best_live:.0f})"
         out.append(dict(key=key, supplier=sname,
                         coh=next((x["coh"] for x in xs if x["coh"]), None), cohs=sorted({x["coh"] for x in xs if x["coh"]}), strategic_supplier=strategic, sme=sme, sme_share=None if sme_share is None else round(sme_share, 2), growth=dict(recent=round(g_recent, 2), prior=round(g_prior, 2), points=round(p_gr, 2)), units=round(units, 1), fit=fit, timing=round(timing, 1), priority=round(priority, 2), size=size, band=band, writers=writers, seats=seats, deal_gbp=round(deal_gbp),
-                        est_bids=round(est_bids, 1), median_bids_received=None if median_bids is None else round(median_bids, 1),
+                        est_bids=round(est_bids, 1), median_bids_received=None if median_bids is None else round(median_bids, 1), median_bids_awards=len(rcv),
                         competitive_wins=round(comp_wins, 2), wins_breakdown=breakdown,
                         numbers=dict(awards_in_history=n, awards_recent=n12, distinct_buyers=buyers, points_awards=round(p_aw, 2), points_value=round(p_val, 2),
                                      points_buyers=round(p_buy, 2), points_lookalike=round(p_la, 2), points_uk_region=p_uk,
@@ -504,7 +549,7 @@ def write_outputs(top, meta, excl_table):
     for i, a in enumerate(top, 1):
         # all notices for the 3 accounts with briefs (the number check needs them); for the rest the newest 8 and the signal notice
         keep = a["rows"] if i <= 3 else a["rows"][:8] + [x for x in a["rows"][8:] if x["notice"] == a["sig"]["notice"]][:1]
-        js.append(dict(rank=i, company=a["supplier"], segment=a["segment"], owner=a["owner"], ch_number=a["coh"], ch_numbers=a["cohs"], strategic_supplier=a["strategic_supplier"], sme=a["sme"], sme_share=a["sme_share"], growth=a["growth"], fit=a["fit"], timing=a["timing"], size=a["size"], band=a["band"], est_writers=a["writers"], seats=a["seats"], deal_gbp=a["deal_gbp"], est_bids=a["est_bids"], competitive_wins=a["competitive_wins"], wins_breakdown=a["wins_breakdown"], median_bids_received=a["median_bids_received"], priority=a["priority"], writers_est_model=a.get("writers_est", a["writers"]), bid_team_headcount=a.get("headcount"), headcount_source=a.get("headcount_source", "estimate"), headcount_flag=a.get("headcount_flag"), headcount_sample=a.get("headcount_sample", False), signals=a.get("signals"), why=a["why"], lookalike=a["lookalike"], lookalike_like=a["lookalike_like"], open_tenders=a["open_tenders"], main_signal=a["signal"],
+        js.append(dict(rank=i, company=a["supplier"], segment=a["segment"], owner=a["owner"], ch_number=a["coh"], ch_numbers=a["cohs"], strategic_supplier=a["strategic_supplier"], sme=a["sme"], sme_share=a["sme_share"], growth=a["growth"], fit=a["fit"], timing=a["timing"], size=a["size"], band=a["band"], est_writers=a["writers"], seats=a["seats"], deal_gbp=a["deal_gbp"], est_bids=a["est_bids"], competitive_wins=a["competitive_wins"], wins_breakdown=a["wins_breakdown"], median_bids_received=a["median_bids_received"], median_bids_awards=a["median_bids_awards"], priority=a["priority"], writers_est_model=a.get("writers_est", a["writers"]), bid_team_headcount=a.get("headcount"), headcount_source=a.get("headcount_source", "estimate"), headcount_flag=a.get("headcount_flag"), headcount_sample=a.get("headcount_sample", False), signals=a.get("signals"), why=a["why"], lookalike=a["lookalike"], lookalike_like=a["lookalike_like"], open_tenders=a["open_tenders"], main_signal=a["signal"],
                        signal_notice=a["sig"]["notice"], numbers=a["numbers"], total_value_gbp=a["total"], regions_uk=any(x["uk"] for x in a["rows"]),
                        notices=[dict(id=x["notice"], url=x["url"], source=x["source"], buyer=x["buyer"], title=x["title"], value=x["value"], date=dd(x["date"]),
                                      end_date=dd(x["end"]), end_source=x["end_source"], supplier_count=x["supplier_count"], framework=x["framework"]) for x in keep]))
@@ -533,8 +578,12 @@ if __name__ == "__main__":
         rel = load_awards(days_label, now)
         cf_status = "read from cache/cf_award.json.gz (offline)." if rel["cf"] else "no cf cache found (offline run), source skipped."
     else:
-        res = refresh_all(now, a.history_days, max_pages=a.max_pages)
-        failed = [f"{s} {stage}: {st}" for (s, stage), st in res.items() if isinstance(st, str)]
+        with only_one(os.path.join(CACHE, ".lock"), "download"):
+            res = refresh_all(now, a.history_days, max_pages=a.max_pages)
+            failed = [f"{s} {stage}: {st}" for (s, stage), st in res.items() if isinstance(st, str)]
+            if not failed:
+                try: fill_empty_days(now, a.history_days, a.max_pages)
+                except RuntimeError as e: failed = [f"empty days: {e}"]
         if failed: raise SystemExit("Download failed, output/ left as it was. " + " | ".join(failed))
         for (s, stage), st in res.items():
             if isinstance(st, dict) and st["capped"] and stage == "award": capped.append(s.upper())
@@ -543,6 +592,7 @@ if __name__ == "__main__":
         cf_status = f"live, works without a key ({len(rel['cf'])} award releases in window)." if isinstance(st, dict) else f"PLANNED, fetch failed: {st}"
     if not any(rel.values()):  # stop before anything in output/ is touched
         raise SystemExit("No notices to score: no saved notices in cache/. Run without --offline first: it downloads 12 months of public notices (about an hour, no key needed).")
+    empty = {SOURCES[s]: [str(d) for d in ds] for s, ds in empty_days(now, days_label).items() if ds}
     excluded = defaultdict(lambda: {"keyword": set(), "field": set()})
     rows_by = {s: extract(rel[s], s, rules, excluded) for s in SOURCES}
     rows = [x for s in SOURCES for x in rows_by[s]]
@@ -594,7 +644,8 @@ if __name__ == "__main__":
     newest, oldest = (max(dates), min(dates)) if dates else (None, None)
     meta = dict(profile=SP.profile_id(), min_value=a.min_value, run=now.strftime("%Y-%m-%d %H:%M UTC") + (f" (capped by --max-pages: {', '.join(capped)}, not all notices read)" if capped else ""),
                 days=days_label, newest=newest, oldest=oldest, span=(newest - oldest).days if dates else 0,
-                rels={s: len(rel[s]) for s in SOURCES}, rows={s: len(rows_by[s]) for s in SOURCES}, suppliers=n_before, cf_status=cf_status,
+                newest_by_source={SOURCES[s]: dd(max((x["date"] for x in rows_by[s] if x["date"]), default=None)) for s in SOURCES},
+                empty_days=empty, rels={s: len(rel[s]) for s in SOURCES}, rows={s: len(rows_by[s]) for s in SOURCES}, suppliers=n_before, cf_status=cf_status,
                 customers_excluded=dict(count=cust_count, names=cust_names), headcount_import=hc_note, signals_import=sig_note, cfg=cfg, open_tenders_loaded=sum(len(v) for v in open_by_grp.values()))
     excl_table = [(r, len(excluded[r]["keyword"]), len(excluded[r]["field"] - excluded[r]["keyword"])) for r in rules]
     write_outputs(top, meta, excl_table)

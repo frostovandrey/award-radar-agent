@@ -9,7 +9,7 @@ from datetime import datetime, timezone
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from data_layer import load_awards, pdate, FTS_URL, CF_URL, NAMES  # noqa: E402
-from fetch_and_score import norm_name, coh_number  # noqa: E402
+from fetch_and_score import norm_name, coh_number, company_part, link_numbers  # noqa: E402
 
 import seller_profile as SP  # noqa: E402
 OUT_MD = os.path.join(HERE, "output", "icp-reverse-engineered.md")
@@ -109,7 +109,7 @@ def award_rows(awards=None):
                     k = (norm_name(name), norm_name(buyer), _low((r.get("tender") or {}).get("title")), val, cpv)
                     if k in seen: continue
                     seen.add(k)
-                    rows.append(dict(supplier=name, coh=coh, nname=norm_name(name), buyer=buyer, buyer_type=btype, cpv=cpv, value=val,
+                    rows.append(dict(supplier=name, coh=coh, nname=norm_name(company_part(name)), extra=company_part(name) != name, buyer=buyer, buyer_type=btype, cpv=cpv, value=val,
                                      date=date, url=_url(src, r), source=NAMES[src], title=(r.get("tender") or {}).get("title", "")))
     return rows
 
@@ -199,12 +199,8 @@ def lookalike(supplier_rows, profile):
 
 def supplier_groups(all_rows):
     g = defaultdict(list)
-    name2coh = {}
-    for r in all_rows:
-        if r["coh"]: name2coh.setdefault(r["nname"], r["coh"])
-    for r in all_rows:
-        coh = r["coh"] or name2coh.get(r["nname"])
-        g[("c:" + coh) if coh else ("n:" + r["nname"])].append(r)
+    link_numbers(all_rows)
+    for r in all_rows: g[("c:" + r["coh"]) if r["coh"] else ("n:" + r["nname"])].append(r)
     return g
 
 # ---------- report ----------

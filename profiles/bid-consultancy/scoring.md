@@ -36,7 +36,7 @@ Edit a number, rerun `python fetch_and_score.py --offline`. Format: `- key: valu
 - bt_eff_full: 1.0 | bid effort of one win by open, restricted, competitive, negotiated or dialogue procedure (a full bid)
 - bt_eff_calloff: 0.1 | effort of a framework or DPS call-off win (guess, replace with real data; reseller call-offs are mostly catalogue or price-only quotes, so they count for a tenth; services call-offs may merit 0.25)
 - bt_eff_direct: 0 | effort of a direct award, single tender, catalogue purchase or award without prior publication (nobody wrote a bid); also the effort of a call-off or unknown win with only 1 bid received (never applied to open, restricted or competitive procedures)
-- bt_eff_unknown: 0.25 | effort when the procedure is Other, Not specified or blank (guess; about 5,300 Contracts Finder awards are Other or Not specified, kept below a full bid and above a direct award)
+- bt_eff_unknown: 0.25 | effort when the procedure is Other, Not specified or blank (guess; thousands of Contracts Finder awards are Other or Not specified, kept below a full bid and above a direct award)
 - bt_win_rate: 0.40 | share of bids that win; est bids a year = effort-weighted wins in recent_months / this (guess, Enable UK benchmarks give 0.30-0.42, replace with customer data)
 - bt_bids_per_writer: 12 | bids one bid writer handles a year (guess, no UK source; plausible range 8-20)
 - bt_cap: 60 | most writers one supplier can get (sanity cap, guess)

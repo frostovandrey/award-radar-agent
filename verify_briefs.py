@@ -3,8 +3,11 @@
 1. Every number, date, amount and URL must exist in the company's record in accounts.json.
 2. Facts must belong together: an amount, its date and its buyer, when written in one sentence, must come from the
    same contract; award and buyer counts must equal the record; links must point to the contracts the text names.
-Not checked: whether the wording is fair, and what was bought (the title) beyond the buyer, amount and date."""
+3. Shape: every section is there, band and lookalike companies equal the record, compliance is pending, the opt-out line is in the
+   email, no email address, no named greeting, no long dash, no count written in words.
+Not checked: whether the wording is fair, a person's name inside a sentence, and what was bought (the title) beyond the buyer, amount and date."""
 import argparse, json, re, sys, datetime as dt
+from collections import Counter
 from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
 from pathlib import Path
 
@@ -75,6 +78,13 @@ STOP = set("""council county city borough district department ministry office ag
 services service contract contracts framework frameworks public support national management provision
 works project programme delivery digital technical advisor general other various supply supplies lot
 the and for with from into this that their your""".split())
+# words that make a date in the sentence an END date (then the award date must fail)
+END_WORDS = re.compile(r"\b(?:end(?:s|ed|ing)?|expir(?:es?|ed|ing|y|ation)|finish(?:es|ed|ing)?|laps(?:es?|ed|ing)|conclud(?:es?|ed|ing)|terminat(?:es?|ed|ing|ion)"
+                       r"|until|till|valid\s+(?:to|through)|(?:is|are|was|be|comes?|coming)\s+up|(?:is|are|be)\s+over|r[ua]n(?:s|ning)?\s+(?:out|to|up\s+to|through)|(?:up|due)\s+for\s+(?:renewal|re-?tender|rebid))\b", re.I)
+def says_end(s, title):
+    """The sentence speaks of an end date. A word that comes from the contract's own title ("End User Devices") does not count."""
+    said = lambda x: Counter(m[0].lower() for m in END_WORDS.finditer(x))
+    return bool(said(s) - said(title or ""))
 TOTAL_WORDS = re.compile(r"\b(?:public work|in total|overall|all told|in all)\b", re.I)
 
 def names_of(c):
@@ -118,15 +128,16 @@ def buyer_named(buyer, text):
     if len(parts) > 1: return any(buyer_named(p, text) for p in parts)  # "DVSA - Driver and Vehicle Standards Agency"
     b = _flat(buyer or "").split()
     if not b: return False
-    if f" {' '.join(b[:2])} " in f" {_flat(text)} ": return True
+    own = re.sub(r"(?<=[A-Za-z])['\u2019]s\b", "", text)  # "NHS England's licences" names NHS England
+    if any(f" {' '.join(b[:2])} " in f" {_flat(t)} " for t in (text, own)): return True
     caps = [w[0] for w in re.findall(r"[A-Za-z]+", buyer) if w[0].isupper() and w.lower() not in ("and", "of", "for", "the")]
     return len(caps) >= 3 and "".join(caps) in re.findall(r"[A-Z]+", text)
 
-def sentences(line):
+def sentences(line, buyers=()):
     """Sentences of a line. One with an amount but no date and no buyer ("£505,000, nice one.") joins the one before it."""
     out = []
     for s in re.split(r"(?<=[.?!])\s+(?=[A-Z£\"0-9])", line):
-        if out and MONEY.search(s) and not re.search(MON_RE, s, re.I) and not ISO.search(s): out[-1] += " " + s
+        if out and MONEY.search(s) and not re.search(MON_RE, s, re.I) and not ISO.search(s) and not any(buyer_named(x, s) for x in buyers): out[-1] += " " + s
         else: out.append(s)
     return out
 
@@ -134,7 +145,7 @@ def tie_facts(b, rec):
     """Step 2. Returns [(line, claim, why)]."""
     bad, cited, urls, blk = [], [], [], ""
     pool = rec.get("notices", []) + rec.get("open_tenders", [])
-    nm = rec.get("numbers") or {}
+    nm = rec.get("numbers") or {}; buyers = {c.get("buyer") for c in pool if c.get("buyer")}
     for ln, line in b["lines"]:
         if ln == b["start"] or line.startswith(("Source data:", "Corpus")): continue
         if line.startswith("**"): blk = line.lower()
@@ -146,6 +157,7 @@ def tie_facts(b, rec):
         for pat, key, what in ((r"\b(\d[\d,]*)\s+(?:contract\s+)?(?:awards|wins|contracts)\b", "awards_recent", "awards"),
                                (r"\b(\d[\d,]*)\s+(?:different\s+)?(?:public\s+)?buyers\b", "distinct_buyers", "buyers")):
             for m in re.finditer(pat, text):
+                if blk.startswith("**bid team") and key == "awards_recent" and D(m[1]) in (rec.get("wins_breakdown") or {}).values(): continue  # "the 96 wins that are call-offs"
                 if key in nm and D(m[1]) != nm[key]: bad.append((ln, m[0], f"{what} must be {nm[key]}"))
         m = re.search(r"([\d.]+) months away", text)
         if m and "end_months" in nm and D(m[1]) != Decimal(str(nm["end_months"])): bad.append((ln, m[0], f"must be {nm['end_months']} months"))
@@ -153,7 +165,7 @@ def tie_facts(b, rec):
         if m and D(m[1]) != Decimal(str(rec.get("median_bids_received"))): bad.append((ln, m[0], f"median bids must be {rec.get('median_bids_received')}"))
         if re.search(r"[€$]\s?\d", text): bad.append((ln, text.strip()[:60], "amounts in the record are in pounds"))
         if blk.startswith("**bid team"): continue  # estimates, checked one by one in check_bidteam
-        for s in sentences(text):
+        for s in sentences(text, buyers):
             money = [money_of(m) for m in MONEY.finditer(s)]
             if TOTAL_WORDS.search(s): money = [(v, st) for v, st in money if not same_amount(v, rec.get("total_value_gbp"), st)]
             full = {(int(m[1]), int(m[2]), int(m[3])) for m in ISO.finditer(s)} | {(int(m[3]), mnum(m[2]), int(m[1])) for m in DMY.finditer(s)} | {(int(m[3]), mnum(m[1]), int(m[2])) for m in MDY.finditer(s)}
@@ -161,8 +173,8 @@ def tie_facts(b, rec):
             months = {(int(m[2]), mnum(m[1])) for m in MY.finditer(rest)}; days = {(mnum(m[2]), int(m[1])) for m in DM.finditer(rest)}
             if not money and not full and not months and not days: continue
             # an end date must be the end date, not the award date, and the other way round
-            key = "end_date" if re.search(r"\bend(?:s|ing)?\b", s, re.I) else "deadline" if re.search(r"\bcloses?\b", s, re.I) else "date"
             def fits(c):
+                key = "end_date" if says_end(s, c.get("title")) else "deadline" if re.search(r"\bcloses?\b", s, re.I) else "date"
                 m = ISO.match(str(c.get(key) or "")); y, mo, d = (int(m[1]), int(m[2]), int(m[3])) if m else (0, 0, 0)
                 return all(same_amount(v, c.get("value"), st) for v, st in money) and full <= {(y, mo, d)} and months <= {(y, mo)} and days <= {(mo, d)}
             hit = [c for c in pool if fits(c)]; named = [c for c in hit if buyer_named(c.get("buyer"), s)]
@@ -187,7 +199,7 @@ def tie_amount(v, line, rec, step=None):
                                     for m in (iso(c, "date"), iso(c, "end_date"), iso(c, "deadline")))]
     hits = [c for c in dated or pool if near(c.get("value"))]
     for c in hits:
-        if names_of(c) & words: return None
+        if names_of(c) & words or buyer_named(c.get("buyer"), line): return None
         for k in ("date", "end_date", "deadline"):
             m = ISO.match(str(c.get(k) or ""))
             if m:
@@ -275,6 +287,7 @@ def check_brief(b, rec, drafts=False):
             if APPROX.search(s[:m.start()]) and not drafts: bad.append((ln, m[0], "approximate wording")); continue
             v = D(m[0])
             if drafts and v is not None and proof_ok(v, line, m[0]): continue
+            if drafts and m[0].endswith("%"): bad.append((ln, m[0], "percentage is not a result in proof-points.json for the customer named in this line")); continue
             if v is None or v not in nums: bad.append((ln, m[0], "number not in record"))
     return n, bad
 
@@ -294,6 +307,10 @@ def check_draft_format(b):
         body = [l for _, l in email if l.strip() and not l.strip().lower().startswith("subject:")]
         if not any(l.strip().lower().startswith("subject:") for _, l in email):
             bad.append((email[0][0] if email else b["start"], "Subject:", "subject line missing"))
+        if OPT_OUT not in " ".join(" ".join(body).replace("\u2019", "'").lower().split()):
+            bad.append((b["start"], "opt-out line", 'the email must say: "If you\'d rather I didn\'t email again, just say."'))
+        for ln, l in email + (find("linkedin") or []):
+            if GREETING.match(l): bad.append((ln, l.strip()[:40], "greeting names a person: write Hello,"))
         words = len(" ".join(body).split())
         if words == 0: bad.append((b["start"], "email body", "empty"))
         elif words > 120: bad.append((b["start"], f"{words} words", "email body over 120 words"))
@@ -315,6 +332,71 @@ def check_draft_format(b):
         bad.append((b["start"], "Source:", "Source line with URL missing"))
     if not any(re.match(r"Compliance:\s*\S", l) for l in alltext):
         bad.append((b["start"], "Compliance:", "Compliance line missing"))
+    for ln, l in b["lines"]:
+        if re.match(r"Compliance:.*\b(?:done|completed?|passed|cleared|approved)\b", l.strip(), re.I): bad.append((ln, l.strip()[:60], "compliance is not done: only a person can clear it"))
+    return bad
+
+SECTIONS = ["In short", "Why call now", "Bid team and deal size (est.)", "The company", "What to say", "Questions to ask", "Before you contact them", "Sources"]
+OPT_OUT = "if you'd rather i didn't email again, just say."
+EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
+GREETING = re.compile(r"^\W*(?:hi|hello|hey|dear|good (?:morning|afternoon))\s+(?!(?:there|team|all|from)\b)\w", re.I)
+WORD_NUM = {w: i for i, w in enumerate("one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty".split(), 1)}
+_NW = "|".join([w for w in WORD_NUM if w != "one"] + "thirty forty fifty sixty seventy eighty ninety".split())
+COUNT_WORDS = re.compile(rf"\b(?:hundreds?|thousands?|millions?|billions?|dozens?)\b|\b(?:{_NW})\b(?:[\s-]+[\w-]+){{0,2}}?[\s-]+(?:awards?|wins?|contracts?|buyers?|bids?|tenders?|call-offs?|writers?|seats?|months?|weeks?|days?|years?|pounds|percent|per cent|times)\b", re.I)
+PANEL = re.compile(rf"\bone of (?:the )?(\d+|{'|'.join(WORD_NUM)})\s+(?:firms|suppliers|companies|bidders)\b", re.I)
+
+def lookalikes(rec):
+    """Companies in the record's lookalike line: "CPV like Jacobs, Atkins" -> ["Jacobs", "Atkins"]; [] when there is none."""
+    m = re.match(r"CPV like (?!no single customer)(.+)$", rec.get("lookalike_like") or "")
+    return [x.strip() for x in m[1].split(",") if x.strip()] if m else []
+
+def check_text(b, rec):
+    """Rules for briefs and drafts alike: no contact details, long dashes or counts in words. Returns [(line, claim, why)]."""
+    bad = []
+    for ln, line in b["lines"]:
+        if ln == b["start"]: continue
+        s = URL.sub(" ", line)
+        if re.search("[\u2013\u2014]", s): bad.append((ln, s.strip()[:60], "long dash: use ' - '"))
+        if EMAIL.search(s): bad.append((ln, EMAIL.search(s)[0], "email address: no contact details in drafts"))
+        for m in COUNT_WORDS.finditer(s): bad.append((ln, m[0], "number in words: write it in digits so it can be checked"))
+        for m in PANEL.finditer(s):  # "one of eight firms" is a fact of one contract: its title must say "of 8"
+            n = WORD_NUM.get(m[1].lower()) or int(m[1])
+            if not any(re.search(rf"\bof {n}\b", c.get("title") or "") for c in rec.get("notices", [])): bad.append((ln, m[0], "number of firms not in any contract title"))
+    return bad
+
+def check_brief_format(b, rec):
+    """Sections in order and filled, band, lookalike companies, compliance still pending. Returns [(line, claim, why)]."""
+    bad, secs, cur = [], [], None
+    for ln, line in b["lines"]:
+        m = re.match(r"\*\*(.+?)\*\*\s*$", line)
+        if m: cur = (m[1].strip().rstrip("."), ln, []); secs.append(cur)
+        elif cur and line.strip(): cur[2].append((ln, line.strip()))
+    need = SECTIONS if rec.get("est_writers") or rec.get("seats") else [s for s in SECTIONS if not s.startswith("Bid team")]
+    names = [s[0] for s in secs]
+    for s in need:
+        if s not in names: bad.append((b["start"], s, "section missing"))
+    if not bad and names != need: bad.append((b["start"], ", ".join(names), "sections must be exactly, in this order: " + ", ".join(need)))
+    for name, ln, body in secs:
+        if not body: bad.append((ln, name, "section empty"))
+    body = {name: ls for name, _, ls in secs}
+    if rec.get("band") and "Bid team and deal size (est.)" in body:
+        hit = [(ln, l) for ln, l in body["Bid team and deal size (est.)"] if re.match(r"-\s*Band:", l, re.I)]
+        if not hit: bad.append((b["start"], "Band:", "line missing"))
+        for ln, l in hit:
+            m = re.match(r"-\s*Band:\s*(\w+)", l, re.I)
+            if not m or m[1].lower() != rec["band"]: bad.append((ln, l[:60], f"band must be {rec['band']}"))
+    want, like = lookalikes(rec), [(ln, l) for ln, l in body.get("The company", []) if re.search(r"same kind of public work as", l, re.I)]
+    if want and not like and "The company" in body: bad.append((b["start"], "same kind of public work as ...", "line missing"))
+    for ln, l in like:
+        rest = re.split(r"same kind of public work as", l, flags=re.I)[1]
+        gone = [w for w in want if re.search(rf"\b{re.escape(w)}\b", rest)]
+        for w in want: rest = re.sub(rf"\b{re.escape(w)}\b", " ", rest)
+        if gone != want or re.sub(r"\band\b|[\s,.]", "", rest): bad.append((ln, l[:80], f"lookalike companies must be {' and '.join(want) or 'left out: the record names none'}"))
+    if "Before you contact them" in body:
+        c = [(ln, l) for ln, l in body["Before you contact them"] if re.search(r"compliance", l, re.I)]
+        if not c: bad.append((b["start"], "Compliance check: pending", "line missing"))
+        for ln, l in c:
+            if not re.match(r"-\s*Compliance check: pending\b", l, re.I): bad.append((ln, l[:60], "must say 'Compliance check: pending': only a person can clear it"))
     return bad
 
 def check_bidteam(b, rec):
@@ -370,8 +452,9 @@ def verify(briefs_path, data_path, quiet=False, drafts=False):
         n, bad = check_brief(b, recs[src], drafts)
         seen = {ln for ln, _, _ in bad}
         bad += [x for x in tie_facts(b, recs[src]) if x[0] not in seen]  # one reason per line is enough
+        bad += check_text(b, recs[src])
         if drafts: bad += check_draft_format(b)
-        else: bad += check_bidteam(b, recs[src])
+        else: bad += check_bidteam(b, recs[src]) + check_brief_format(b, recs[src])
         if recs[src]["company"].lower() != b["company"].lower():
             bad.append((b["start"], b["company"], f'heading differs from record company "{recs[src]["company"]}" (rank {src})'))
         results.append((label, not bad, n, bad))

@@ -1,42 +1,44 @@
 # Account briefs: ranks 1-3
 
-Built from output/accounts.json following skills/tender-signal-brief/SKILL.md (v2) and bid-team.md. Drafts for BDR approval. Nothing is sent. Amounts and dates come from the public contract notices. Bid team figures are estimates (est.) built from those notices, not company facts.
+Drafts for BDR approval, built from public contract notices with skills/tender-signal-brief/SKILL.md (v3). Nothing is sent. Amounts and dates come from the notices. Bid team figures are estimates (est.), not company facts.
 
-## 1. Softcat Plc
+Written by Claude Opus 5.6, 22 December 2026. Data to 21 December 2026.
+
+## 1. Softcat PLC
 Source data: output/accounts.json, rank 1
 
 **In short**
-- Softcat's newest win is OKTA identity and access management licences for NHS England, £905,905.32, on 10 December 2026. Its Bank of England VMware contract, £6,857,968.80, ends on 19 April 2028, so a rebid is coming.
+- Softcat's newest win is certificate management licences for the Department for Work and Pensions, £1,255,583.52, published on 21 December 2026. Its Bank of England VMware contract, £6,857,968.80, ends on 19 April 2028, so a rebid may be coming.
 
 **Why call now**
-- Contract ending: Bank of England, Broadcom VMware subscription licences plus professional services, £6,857,968.80, ends on 19 April 2028 (16.2 months away).
-- A smaller one ends sooner: Department for Work & Pensions, data analytics protective monitoring and SIEM, £5,926,211.20, ends on 30 January 2027.
-- Newest win: NHS England, OKTA Identity and Access Management Licences, £905,905.32, on 10 December 2026.
+- Contract ending: Bank of England, Broadcom VMware subscription licences plus professional services, £6,857,968.80, ends on 19 April 2028 (15.9 months away).
+- Another one ends sooner: National Energy System Operator, value added reseller services for Microsoft Azure, £14,000,000, ends on 1 February 2027. It is bigger, but probably too close for a new bid to change much.
+- Newest win: Department for Work and Pensions, Certificate Lifecycle Management (CLM) Replacement, £1,255,583.52, published on 21 December 2026.
 
 **Bid team and deal size (est.)**
-- Wins by procedure: 39 open competitions, 380 call-offs from frameworks, 102 direct awards, 26 not stated.
-- Weighted wins (est.): 83.5. Open competitions count in full, call-offs at a tenth, unstated at a quarter, direct awards at nothing.
-- Bids submitted (est.): 208.8, from the weighted wins and an assumed win rate.
-- Bid writers (est.): 18, from the bids and an assumed number of bids per writer a year.
-- Seats (est.): 18, one per writer.
-- Value per year (est.): £79,200, at an assumed price per seat.
-- Band: large. Scenario: enterprise rollout across several bid teams. Start with one team, then expand. Bring the bid director, operations and IT security in early.
-- Competition: the median number of bids received on its own awards is 4.5, so each win sits on top of several lost bids.
-- Why this account matters: a bid team this size is a multi-seat deal, not a pilot. Most of its wins are call-offs, so the estimate leans on the open competitions and may be low.
+- Wins by procedure: 39 open competitions, 445 call-offs from frameworks, 100 direct awards, 26 not stated.
+- Weighted wins (est.): 90. Open competitions count in full, call-offs at a tenth, unstated at a quarter, direct awards at nothing.
+- Bids submitted (est.): 225, from the weighted wins and an assumed win rate.
+- Bid writers (est.): 19, from the bids and an assumed number of bids per writer a year.
+- Seats (est.): 19, one per writer.
+- Value per year (est.): £83,600, at an assumed price per seat.
+- Band: large. Scenario: rollout across several bid teams. Start with one team, then expand. Bring in the bid director, operations and IT security early.
+- Competition: the median number of bids received is 4.5, over the 12 Find a Tender awards that were open to rivals and state it. A small sample.
+- Why this account matters: a team this size is a deal for many seats. Most of its wins are call-offs, and some of those may be plain price quotes, so the estimate leans on the open competitions.
 
 **The company**
-- 547 contract awards in the last year, from 252 different buyers.
+- 610 contract awards in the last year, from 259 different buyers.
 - Wins the same kind of public work as Salesforce and Fujitsu.
 
 **What to say**
-- Head of Bids: "Softcat took the OKTA licences award from NHS England on 10 December 2026. How much of the writing for awards like that comes back to a small group of people?"
-- Commercial Director: "The Bank of England VMware contract, £6,857,968.80, ends on 19 April 2028. What does one bid cost you in writer hours?"
-- CEO: "547 awards from 252 buyers in a year. If the bid team could answer more tenders without new hires, where would that show up in revenue?"
+- Head of Bids: "Softcat's certificate management award from the Department for Work and Pensions was published on 21 December 2026. Who puts the answers together when a buyer runs a call-off like that?"
+- Commercial Director: "The Bank of England VMware contract, £6,857,968.80, ends on 19 April 2028. What does one bid of that size cost you in writer hours?"
+- CEO: "610 awards from 259 buyers in a year. What would you go after if the bid team had more hours?"
 
 **Questions to ask**
 - How does the team write a first draft today?
 - Where does the time go between the questions arriving and the final submission?
-- What happens to the answers after you submit, and can the next bid reuse them?
+- What happens to the answers after you submit?
 
 **Before you contact them**
 - Draft only. Nothing has been sent.
@@ -44,45 +46,45 @@ Source data: output/accounts.json, rank 1
 - No contact names yet. They are looked up later.
 
 **Sources**
-- Newest win, NHS England: https://www.contractsfinder.service.gov.uk/Notice/d996835b-f0c2-41c6-be10-e763af49ba56
+- Newest win, Department for Work and Pensions: https://www.contractsfinder.service.gov.uk/Notice/bcb26903-696f-4a7d-95ab-f8197eb1f694
 - Contract ending, Bank of England: https://www.contractsfinder.service.gov.uk/Notice/94944c4b-e93f-417c-a940-25e75578c2ca
-- Smaller contract ending, Department for Work & Pensions: https://www.contractsfinder.service.gov.uk/Notice/8f653316-4f2f-421e-adee-421e1fccb48f
+- Contract ending sooner, National Energy System Operator: https://www.contractsfinder.service.gov.uk/Notice/18a92ffe-c452-40da-bf3b-a1b856b83d6d
 
-## 2. Phoenix Software
+## 2. Phoenix Software Limited
 Source data: output/accounts.json, rank 2
 
 **In short**
-- Phoenix's newest win is server estate management software for Herefordshire Council, £137,952.64, on 11 December 2026. Its DVSA software licence contract, £38,000,000, ends on 31 March 2028.
+- Phoenix's newest win is a VxRail hardware support renewal for Manchester University NHS Foundation Trust, £482,822.64, published on 21 December 2026. Its DVSA software licence contract, £38,000,000, ends on 31 March 2028.
 
 **Why call now**
-- Contract ending: Driver and Vehicle Standards Agency, software licences and maintenance support, £38,000,000, ends on 31 March 2028 (15.6 months away).
-- A smaller one ends sooner: NHS England, Oracle database support, £2,689,955.90, ends on 6 April 2027.
-- Newest win: Herefordshire Council, Server Estate Management Software, £137,952.64, on 11 December 2026.
+- Contract ending: Driver and Vehicle Standards Agency, software licences and maintenance support, £38,000,000, ends on 31 March 2028 (15.3 months away).
+- Another one ends sooner: NHS England, Oracle database support, £2,689,955.90, ends on 6 April 2027. The notice mentions extension options, so there may be no rebid then.
+- Newest win: Manchester University NHS Foundation Trust, VxRail hardware support renewal, £482,822.64, published on 21 December 2026.
 
 **Bid team and deal size (est.)**
-- Wins by procedure: 42 open competitions, 260 call-offs from frameworks, 97 direct awards, 26 not stated.
-- Weighted wins (est.): 74.5. Open competitions count in full, call-offs at a tenth, unstated at a quarter, direct awards at nothing.
-- Bids submitted (est.): 186.2, from the weighted wins and an assumed win rate.
-- Bid writers (est.): 16, from the bids and an assumed number of bids per writer a year.
-- Seats (est.): 16, one per writer.
-- Value per year (est.): £70,400, at an assumed price per seat.
-- Band: large. Scenario: enterprise rollout across several bid teams. Start with one team, then expand. Bring the bid director, operations and IT security in early.
-- Competition: the median number of bids received on its own awards is 5, so each win sits on top of several lost bids.
-- Why this account matters: a bid team this size is a multi-seat deal, not a pilot. Most of its wins are call-offs, so the estimate leans on the open competitions and may be low.
+- Wins by procedure: 33 open competitions, 192 call-offs from frameworks, 79 direct awards, 25 not stated.
+- Weighted wins (est.): 58.45. Open competitions count in full, call-offs at a tenth, unstated at a quarter, direct awards at nothing.
+- Bids submitted (est.): 146.1, from the weighted wins and an assumed win rate.
+- Bid writers (est.): 13, from the bids and an assumed number of bids per writer a year.
+- Seats (est.): 13, one per writer.
+- Value per year (est.): £57,200, at an assumed price per seat.
+- Band: mid. Scenario: department rollout. The head of bids is the buyer. Show hours saved per bid.
+- Competition: the median number of bids received is 5, over the 9 Find a Tender awards that were open to rivals and state it. A small sample.
+- Why this account matters: a mid-size team is a deal for one department, signed by the head of bids. More than half of its wins are call-offs, so the estimate leans on the open competitions.
 
 **The company**
-- 425 contract awards in the last year, from 235 different buyers.
+- 329 contract awards in the last year, from 200 different buyers.
 - Wins the same kind of public work as Salesforce and Fujitsu.
 
 **What to say**
-- Head of Bids: "Phoenix won the Herefordshire Council server estate software deal on 11 December 2026. Who writes the answers for awards like that, and from what?"
-- Commercial Director: "The DVSA contract of £38,000,000 ends on 31 March 2028. What will the rebid cost you in writer hours?"
-- CEO: "425 awards from 235 buyers in a year. If the same bid team could take on more tenders, what would that do for revenue?"
+- Head of Bids: "Phoenix's VxRail support renewal at Manchester University NHS Foundation Trust was published on 21 December 2026. How much writing does an order like that need from your team?"
+- Commercial Director: "The DVSA contract of £38,000,000 ends on 31 March 2028. When do you start putting writer hours aside for a bid that size?"
+- CEO: "329 awards from 200 buyers in a year. Which tenders did you have to pass on because the bid team was full?"
 
 **Questions to ask**
-- How does the team write a first draft today?
-- Where does the time go between the questions arriving and the final submission?
-- What happens to the answers after you submit, and can the next bid reuse them?
+- Who writes the first draft today, and what do they start from?
+- Which part of a bid takes the most hours?
+- After you submit, where do the answers go?
 
 **Before you contact them**
 - Draft only. Nothing has been sent.
@@ -90,45 +92,45 @@ Source data: output/accounts.json, rank 2
 - No contact names yet. They are looked up later.
 
 **Sources**
-- Newest win, Herefordshire Council: https://www.contractsfinder.service.gov.uk/Notice/53795eef-6caa-49eb-8bac-da88d3b0cb20
+- Newest win, Manchester University NHS Foundation Trust: https://www.contractsfinder.service.gov.uk/Notice/cc77473c-65da-482c-9872-93d1636aa4df
 - Contract ending, DVSA: https://www.contractsfinder.service.gov.uk/Notice/29bcedee-836d-4692-bf08-a43536cb1781
-- Smaller contract ending, NHS England: https://www.contractsfinder.service.gov.uk/Notice/85028b43-8366-4ffc-825e-1f67d5dcb921
+- Contract ending sooner, NHS England: https://www.contractsfinder.service.gov.uk/Notice/85028b43-8366-4ffc-825e-1f67d5dcb921
 
 ## 3. WSP UK Limited
 Source data: output/accounts.json, rank 3
 
 **In short**
-- WSP won a new £149,555 contract from Greater Lincolnshire Combined County Authority on 9 December 2026. Its Department for Education panel contract, up to £26,250,000, ends on 3 February 2028.
+- WSP's newest win is a planning appeal instruction for Homes England, £146,400, published on 17 December 2026. Its Department for Education advisory contract, up to £26,250,000, ends on 3 February 2028.
 
 **Why call now**
-- Contract ending: Department for Education, technical advisory services, up to £26,250,000, ends on 3 February 2028 (13.7 months away). WSP is one of eight firms on the panel, so this is a maximum, not guaranteed.
-- A smaller one ends sooner: Guy's and St Thomas' NHS Foundation Trust, M&E engineer led design team, £1,610,000, ends on 29 January 2027.
-- Newest win: Greater Lincolnshire Combined County Authority, Local Transport Plan phase 3, £149,555, on 9 December 2026.
+- Contract ending: Department for Education, Technical Advisory Services 2025, up to £26,250,000, ends on 3 February 2028 (13.4 months away). WSP is one of 8 firms on it, so this is a maximum, not guaranteed.
+- Another one ends sooner: Transport for the North, analyst support partner, £3,600,000, ends on 31 March 2027.
+- Newest win: Homes England, Lundsfield Quarry Carnforth planning appeal instruction, £146,400, published on 17 December 2026.
 
 **Bid team and deal size (est.)**
-- Wins by procedure: 18 open competitions, 96 call-offs from frameworks, 15 direct awards, 13 not stated.
-- Weighted wins (est.): 30.85. Open competitions count in full, call-offs at a tenth, unstated at a quarter, direct awards at nothing.
-- Bids submitted (est.): 77.1, from the weighted wins and an assumed win rate.
-- Bid writers (est.): 7, from the bids and an assumed number of bids per writer a year.
-- Seats (est.): 7, one per writer.
-- Value per year (est.): £30,800, at an assumed price per seat.
-- Band: mid. Scenario: department rollout. The head of bids is the buyer. Show hours saved per bid and win rate.
-- Competition: the median number of bids received on its own awards is 11, the most crowded market of the three, so more losing bids per win and more writing work.
-- Why this account matters: a mid-size team is a department rollout where the head of bids signs. Private-sector bids are invisible here, so the estimate is a floor.
+- Wins by procedure: 21 open competitions, 101 call-offs from frameworks, 15 direct awards, 14 not stated.
+- Weighted wins (est.): 34.6. Open competitions count in full, call-offs at a tenth, unstated at a quarter, direct awards at nothing.
+- Bids submitted (est.): 86.5, from the weighted wins and an assumed win rate.
+- Bid writers (est.): 8, from the bids and an assumed number of bids per writer a year.
+- Seats (est.): 8, one per writer.
+- Value per year (est.): £35,200, at an assumed price per seat.
+- Band: mid. Scenario: department rollout. The head of bids is the buyer. Show hours saved per bid.
+- Competition: the median number of bids received is 9.5, over the 10 Find a Tender awards that were open to rivals and state it. A small sample, but the most crowded of these 3 accounts.
+- Why this account matters: a mid-size team with 21 open competitions won in a year has steady writing work. Private-sector bids are invisible here, so the estimate may be low.
 
 **The company**
-- 142 contract awards in the last year, from 66 different buyers.
+- 151 contract awards in the last year, from 72 different buyers.
 - Wins the same kind of public work as Jacobs and Atkins.
 
 **What to say**
-- Head of Bids: "WSP took the Greater Lincolnshire transport plan award on 9 December 2026. When does your team start writing for a rebid like that?"
-- Commercial Director: "The Department for Education contract of up to £26,250,000 ends on 3 February 2028. What will the re-tender cost you in writer hours?"
-- CEO: "142 awards from 66 buyers in a year. If the same bid team could answer more tenders without new hires, what would that do for revenue?"
+- Head of Bids: "WSP's Lundsfield Quarry planning appeal award from Homes England was published on 17 December 2026. How much of your public work comes in without a tender, and how much needs a full bid?"
+- Commercial Director: "The Department for Education contract of up to £26,250,000 ends on 3 February 2028. What does a bid that size cost you in writer hours?"
+- CEO: "151 awards from 72 buyers in a year. If the bid team had more hours, which buyers would you add?"
 
 **Questions to ask**
 - How does the team write a first draft for a technical advisory tender today?
-- Where does the time go between the questions arriving and the final submission?
-- What happens to the answers after you submit, and can the next bid reuse them?
+- At what point in a bid do the engineers get pulled in, and for how long?
+- What happens to good answers once a bid is over?
 
 **Before you contact them**
 - Draft only. Nothing has been sent.
@@ -136,6 +138,6 @@ Source data: output/accounts.json, rank 3
 - No contact names yet. They are looked up later.
 
 **Sources**
-- Newest win, Greater Lincolnshire Combined County Authority: https://www.contractsfinder.service.gov.uk/Notice/3f4e1873-0495-4d0f-858e-7e60b8e1e72c
+- Newest win, Homes England: https://www.contractsfinder.service.gov.uk/Notice/0f9c33df-e56c-481d-9967-8d3ca17637bc
 - Contract ending, Department for Education: https://www.contractsfinder.service.gov.uk/Notice/9035340c-1b57-4f7f-a396-61847975a704
-- Smaller contract ending, Guy's and St Thomas': https://www.contractsfinder.service.gov.uk/Notice/df0d98d4-154a-42ff-a29d-d73e5c11d82c
+- Contract ending sooner, Transport for the North: https://www.contractsfinder.service.gov.uk/Notice/faad9fa0-d5b7-45df-9d78-778af8f8b096

@@ -1,4 +1,5 @@
 cache/
+output/.refresh.lock
 __pycache__/
 .env
 crm/.env

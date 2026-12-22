@@ -36,15 +36,15 @@ flowchart LR
 
 ## What the last published run found
 
-Data up to 13 December 2026:
+Data up to 21 December 2026:
 
 | | |
 |---|---|
-| Suppliers scanned | 15,743 |
+| Suppliers scanned | 15,711 |
 | Accounts ranked | 50, split evenly across 7 salespeople |
 | Top 3 | Softcat, Phoenix Software, WSP UK |
 | Estimated value of the 50 | about £1.3m a year (a model built on assumptions, see below) |
-| Pushed to my own HubSpot | 44 companies, 44 deals, 44 tasks. The other 6 are left out on purpose, so that a sales team could compare results with and without the agent |
+| Pushed to my own HubSpot (run of 14 December) | 44 companies, 44 deals, 44 tasks. The other 6 are left out on purpose, so that a sales team could compare results with and without the agent |
 
 Click any account in the dashboard to see why it ranks where it does:
 
@@ -62,8 +62,10 @@ I come from audit, not software engineering. I built this with Claude Code: I se
 
 | What went wrong | What changed | Result |
 |---|---|---|
-| The number check had gaps. A reviewer swapped a buyer's name and the draft still passed | Amount, date, buyer and link must now come from one contract | A test now plants 25 errors on every change, and all 25 must be caught |
-| Big resellers looked too big. Each small order under an existing agreement counted as a quarter of a full bid | Those orders now count for a tenth | Softcat's estimated bid team fell from about 30 people to 18 |
+| The number check had gaps. A reviewer swapped a buyer's name and the draft still passed | Amount, date, buyer and link must now come from one contract | A test now plants 53 errors on every change, and all 53 must be caught |
+| Big resellers looked too big. Each small order under an existing agreement counted as a quarter of a full bid | Those orders now count for a tenth | Softcat's estimated bid team fell from about 30 people to 18 in that run |
+| Two firms were counted as one. A wrong company number typed by a buyer gave Phoenix Software more than 100 awards that belong to Bytes Software Services | A company's number is now the one most of its notices use | Phoenix Software fell from 425 awards to 315 on the same data |
+| Some notices were missing and nothing said so. The government sites sometimes stop halfway through an answer | An answer that looks cut short is asked again in smaller pieces, and working days without a single notice are reported | About 850 missing notices found, out of 48,000. The top 3 stayed the same |
 | The automatic refresh published new numbers next to old briefs | Nothing is published until the briefs pass the check | The public dashboard and its briefs match |
 | Re-running the HubSpot sync reopened tasks a salesperson had finished | The sync checks each task first, and compares the contract, not the wording | Finished work stays finished |
 | If a government site was down, the run still looked successful | The run now stops and keeps the last good results | No old data dressed up as new |

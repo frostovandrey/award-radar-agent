@@ -147,11 +147,31 @@ def build_plan(accounts, ids=None, today=None, domains=None):
 
 # ---------- apply ----------
 
-def load_ids():
+def load_ids(accounts=()):
     p = common.OUT / "ids.json"
-    if p.exists():
-        return json.loads(p.read_text(encoding="utf-8"))
-    return {"companies": {}, "deals": {}, "tasks": {}}
+    ids = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {"companies": {}, "deals": {}, "tasks": {}}
+    return follow_names(ids, accounts)
+
+
+def follow_names(ids, accounts):
+    """The same company under a new spelling ("Softcat Plc", now "Softcat PLC") keeps its HubSpot records: the saved
+    name moves to the new spelling. Without this the sync would add a second company and mark the first one as out."""
+    now = {a["company"] for a in accounts}
+    form = lambda n: {"llp" if f.lower() == "llp" else "company" for f in re.findall(r"\b(?:llp|ltd|limited|plc)\b", n, re.I)}
+    # "Baker Mills LLP" and "Baker Mills Ltd" are two firms; "Baker Mills" may be either
+    alike = lambda n, m: common.norm(n) and common.norm(n) == common.norm(m) and (form(n) == form(m) or not form(n) or not form(m))
+    saved = {n for part in ids.values() for n in part} - now
+    for name in sorted(now - set(ids.get("companies", {}))):
+        same = sorted(n for n in saved if alike(n, name))
+        if len(same) > 1 or same and sum(alike(n, name) for n in now) > 1:  # a person has to choose
+            print("CHECK BY HAND before --apply: %s may already be in HubSpot as %s" % (name, " or ".join(same)))
+            continue
+        if not same:
+            continue
+        for part in ids.values():
+            if same[0] in part:
+                part[name] = part.pop(same[0])
+    return ids
 
 
 def save_ids(ids):
@@ -366,16 +386,18 @@ def main(argv=None):
                 out = read_back(client)
                 print("Wrote crm/out/crm-exclusions.json: %d names" % len(out["exclude"]))
                 return 0
-            plan = build_plan(common.load_accounts(), load_ids())
+            accounts = common.load_accounts()
+            plan = build_plan(accounts, load_ids(accounts))
             common.write_json(common.OUT / "hubspot-plan.json", plan)
-            ids = apply_plan(plan, client, load_ids())
+            ids = apply_plan(plan, client, load_ids(accounts))
             print("Applied. companies=%d deals=%d tasks=%d calls=%d" % (
                 len(ids["companies"]), len(ids["deals"]), len(ids["tasks"]), client.calls))
         except HubSpotError as e:
             print("HubSpot error:", e, file=sys.stderr)
             return 1
         return 0
-    plan = build_plan(common.load_accounts(), load_ids())
+    accounts = common.load_accounts()
+    plan = build_plan(accounts, load_ids(accounts))
     common.write_json(common.OUT / "hubspot-plan.json", plan)
     print("DRY RUN (nothing sent). Properties:", ", ".join(plan["properties"]))
     for k, v in plan["counts"].items():

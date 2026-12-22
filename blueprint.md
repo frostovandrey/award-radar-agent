@@ -60,7 +60,7 @@ Weekly run (Monday 05:00 UK):
 - Match by Companies House number, then normalised name.
 - Enriched count wins: `writers = min(cap, headcount)`, seats, deal, size, band and priority are recomputed; the estimate is kept as `writers_est_model`.
 - Gap flag: ratio >= 2x either way **and** 3+ people apart, or 0 estimated with 3+ found -> `headcount_flag` "CHECK" in the why line and the Slack digest. A human decides (wrong company, group-level team, private-sector bid team).
-- Run: `python fetch_and_score.py --offline --days 365 --as-of 2026-12-14T01:02 --headcount <csv>`. A file whose source says SAMPLE writes to `output/sample-enriched/` and never overwrites real outputs.
+- Run: `python fetch_and_score.py --offline --days 365 --headcount <csv>`. A file whose source says SAMPLE writes to `output/sample-enriched/` and never overwrites real outputs.
 - Tests: `python -m unittest test_enrichment` (7 tests: title filter, both CSV shapes, CH and name match, override and re-rank, cap and minimum seats, gap flag, bad file).
 
 ## 4. Contacts and compliance

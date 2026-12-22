@@ -1,0 +1,231 @@
+{
+ "source": "accounts.json",
+ "data_run": "2026-12-22 06:13 UTC",
+ "newest_notice": "21 December 2026",
+ "accounts": [
+  {
+   "rank": 1,
+   "company": "Softcat PLC",
+   "contract_ending": {
+    "buyer": "BANK OF ENGLAND",
+    "title": "Provision of Broadcom VMware subscription licences plus professional services",
+    "amount": "£6,857,968.80",
+    "amount_in_drafts": "£6.9m",
+    "published_date": "7 May 2026",
+    "end_date": "19 April 2028",
+    "url": "https://www.contractsfinder.service.gov.uk/Notice/94944c4b-e93f-417c-a940-25e75578c2ca",
+    "months_away": 15.9
+   },
+   "another_ends_sooner": {
+    "buyer": "NATIONAL ENERGY SYSTEM OPERATOR LIMITED",
+    "title": "Value Added Reseller Services - Microsoft Azure",
+    "amount": "£14,000,000",
+    "amount_in_drafts": "£14m",
+    "published_date": "30 September 2026",
+    "end_date": "1 February 2027",
+    "url": "https://www.contractsfinder.service.gov.uk/Notice/18a92ffe-c452-40da-bf3b-a1b856b83d6d"
+   },
+   "newest_win": {
+    "buyer": "Department for Work and Pensions",
+    "title": "Certificate Lifecycle Management (CLM) Replacement",
+    "amount": "£1,255,583.52",
+    "amount_in_drafts": "£1.3m",
+    "published_date": "21 December 2026",
+    "end_date": "31 March 2030",
+    "url": "https://www.contractsfinder.service.gov.uk/Notice/bcb26903-696f-4a7d-95ab-f8197eb1f694"
+   },
+   "other_recent_wins": [
+    {
+     "buyer": "UK SHARED BUSINESS SERVICES LIMITED",
+     "title": "DDaT26533 - Managed IaC Licenses",
+     "amount": "£115,120",
+     "amount_in_drafts": "£115,120",
+     "published_date": "21 December 2026",
+     "end_date": "4 January 2028",
+     "url": "https://www.contractsfinder.service.gov.uk/Notice/9faef695-21e7-4792-b4ee-086552c55f07"
+    },
+    {
+     "buyer": "Warwickshire Police",
+     "title": "Identity and Access Management (IAM) software and associated support services",
+     "amount": "£157,870.44",
+     "amount_in_drafts": "£157,870",
+     "published_date": "21 December 2026",
+     "end_date": "30 December 2029",
+     "url": "https://www.contractsfinder.service.gov.uk/Notice/c09aaccc-c4f6-4701-b029-c055c8b503fa"
+    }
+   ],
+   "awards_last_year": 610,
+   "different_buyers": 259,
+   "similar_companies": [
+    "Salesforce",
+    "Fujitsu"
+   ],
+   "bid_team": {
+    "open_competitions": 39,
+    "call_offs": 445,
+    "direct_awards": 100,
+    "not_stated": 26,
+    "weighted_wins": 90.0,
+    "bids_submitted": 225.0,
+    "bid_writers": 19,
+    "seats": 19,
+    "seat_minimum_applied": false,
+    "value_per_year": "£83,600",
+    "band": "large",
+    "median_bids_received": 4.5,
+    "median_is_over_awards": 12,
+    "real_headcount_imported": false
+   }
+  },
+  {
+   "rank": 2,
+   "company": "Phoenix Software Limited",
+   "contract_ending": {
+    "buyer": "DVSA - Driver and Vehicle Standards Agency",
+    "title": "Software Licences and Maintenance Support",
+    "amount": "£38,000,000",
+    "amount_in_drafts": "£38m",
+    "published_date": "23 September 2026",
+    "end_date": "31 March 2028",
+    "url": "https://www.contractsfinder.service.gov.uk/Notice/29bcedee-836d-4692-bf08-a43536cb1781",
+    "months_away": 15.3
+   },
+   "another_ends_sooner": {
+    "buyer": "NHS England",
+    "title": "Oracle Database Support",
+    "amount": "£2,689,955.90",
+    "amount_in_drafts": "£2.7m",
+    "published_date": "31 March 2026",
+    "end_date": "6 April 2027",
+    "url": "https://www.contractsfinder.service.gov.uk/Notice/85028b43-8366-4ffc-825e-1f67d5dcb921"
+   },
+   "newest_win": {
+    "buyer": "Manchester University NHS Foundation Trust",
+    "title": "VXRail Hardware Support Renewal",
+    "amount": "£482,822.64",
+    "amount_in_drafts": "£482,823",
+    "published_date": "21 December 2026",
+    "end_date": "8 September 2027",
+    "url": "https://www.contractsfinder.service.gov.uk/Notice/cc77473c-65da-482c-9872-93d1636aa4df"
+   },
+   "other_recent_wins": [
+    {
+     "buyer": "NHS England",
+     "title": "Atlassian Licences Call-Off contract",
+     "amount": "£6,432,213.16",
+     "amount_in_drafts": "£6.4m",
+     "published_date": "21 December 2026",
+     "end_date": "23 November 2030",
+     "url": "https://www.contractsfinder.service.gov.uk/Notice/a6c03179-2c69-4dd2-a72b-829131c7c389"
+    },
+    {
+     "buyer": "South Yorkshire Mayoral Combined Authority",
+     "title": "GoodSam Renewal for SYP",
+     "amount": "£174,420",
+     "amount_in_drafts": "£174,420",
+     "published_date": "18 December 2026",
+     "end_date": "not stated",
+     "url": "https://www.find-tender.service.gov.uk/Notice/120490-2026"
+    }
+   ],
+   "awards_last_year": 329,
+   "different_buyers": 200,
+   "similar_companies": [
+    "Salesforce",
+    "Fujitsu"
+   ],
+   "bid_team": {
+    "open_competitions": 33,
+    "call_offs": 192,
+    "direct_awards": 79,
+    "not_stated": 25,
+    "weighted_wins": 58.45,
+    "bids_submitted": 146.1,
+    "bid_writers": 13,
+    "seats": 13,
+    "seat_minimum_applied": false,
+    "value_per_year": "£57,200",
+    "band": "mid",
+    "median_bids_received": 5,
+    "median_is_over_awards": 9,
+    "real_headcount_imported": false
+   }
+  },
+  {
+   "rank": 3,
+   "company": "WSP UK Limited",
+   "contract_ending": {
+    "buyer": "Department for Education",
+    "title": "con_28556 - Technical Advisory Services 2025 (5 of 8)",
+    "amount": "£26,250,000",
+    "amount_in_drafts": "£26.3m",
+    "published_date": "2 March 2026",
+    "end_date": "3 February 2028",
+    "url": "https://www.contractsfinder.service.gov.uk/Notice/9035340c-1b57-4f7f-a396-61847975a704",
+    "shared": true,
+    "firms": 8,
+    "months_away": 13.4
+   },
+   "another_ends_sooner": {
+    "buyer": "Transport for the North",
+    "title": "GB-Manchester: Analyst Support Partner",
+    "amount": "£3,600,000",
+    "amount_in_drafts": "£3.6m",
+    "published_date": "25 August 2026",
+    "end_date": "31 March 2027",
+    "url": "https://www.contractsfinder.service.gov.uk/Notice/faad9fa0-d5b7-45df-9d78-778af8f8b096"
+   },
+   "newest_win": {
+    "buyer": "Homes England (the name adopted by the Homes and Communities Agency)",
+    "title": "Lundsfield Quarry Carnforth Planning Appeal Instruction",
+    "amount": "£146,400",
+    "amount_in_drafts": "£146,400",
+    "published_date": "17 December 2026",
+    "end_date": "31 May 2027",
+    "url": "https://www.contractsfinder.service.gov.uk/Notice/0f9c33df-e56c-481d-9967-8d3ca17637bc"
+   },
+   "other_recent_wins": [
+    {
+     "buyer": "ENVIRONMENT AGENCY",
+     "title": "Contaminated Land Assessment of a Fluoropolymer Manufacturing Facility",
+     "amount": "£1,034,910.73",
+     "amount_in_drafts": "£1m",
+     "published_date": "15 December 2026",
+     "end_date": "3 January 2028",
+     "url": "https://www.contractsfinder.service.gov.uk/Notice/00c1f6a4-5913-4589-bf3c-8ee1e29851ac"
+    },
+    {
+     "buyer": "Greater Lincolnshire Combined County Authority",
+     "title": "GLCCA Local Transport Plan - Phase 3",
+     "amount": "£149,555",
+     "amount_in_drafts": "£149,555",
+     "published_date": "9 December 2026",
+     "end_date": "31 January 2027",
+     "url": "https://www.contractsfinder.service.gov.uk/Notice/3f4e1873-0495-4d0f-858e-7e60b8e1e72c"
+    }
+   ],
+   "awards_last_year": 151,
+   "different_buyers": 72,
+   "similar_companies": [
+    "Jacobs",
+    "Atkins"
+   ],
+   "bid_team": {
+    "open_competitions": 21,
+    "call_offs": 101,
+    "direct_awards": 15,
+    "not_stated": 14,
+    "weighted_wins": 34.6,
+    "bids_submitted": 86.5,
+    "bid_writers": 8,
+    "seats": 8,
+    "seat_minimum_applied": false,
+    "value_per_year": "£35,200",
+    "band": "mid",
+    "median_bids_received": 9.5,
+    "median_is_over_awards": 10,
+    "real_headcount_imported": false
+   }
+  }
+ ]
+}

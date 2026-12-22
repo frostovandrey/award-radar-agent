@@ -124,6 +124,20 @@ class T(unittest.TestCase):
         self.assertEqual(self.task_patches(f), [p for p in self.task_patches(f) if "Co 3" not in str(p)])
         self.assertNotIn(ids["tasks"]["Co 3"], [c[1].rsplit("/", 1)[1] for c in self.task_patches(f)])
 
+    def test_new_spelling_keeps_the_same_records(self):
+        ids = {"companies": {"Softcat Plc": "1", "XMA Ltd": "2", "X.M.A. Limited": "3", "Gone Ltd": "4"}, "deals": {"Softcat Plc": "11"}, "tasks": {"Softcat Plc": "21"}}
+        now = [{"company": n} for n in ("Softcat PLC", "XMA Limited", "New Ltd")]
+        got = hs.follow_names(json.loads(json.dumps(ids)), now)
+        self.assertEqual([got[k].get("Softcat PLC") for k in ("companies", "deals", "tasks")], ["1", "11", "21"])
+        self.assertNotIn("Softcat Plc", got["companies"])
+        self.assertNotIn("XMA Limited", got["companies"])  # two saved records fit: not guessed
+        self.assertEqual(got["companies"]["Gone Ltd"], "4")
+        for saved, ranked in (("Baker Mills LLP", ["Baker Mills Ltd"]), ("Alpha Limited", ["Alpha Ltd", "Alpha Plc"]), ("株式会社", ["有限会社"])):  # two firms, or a choice for a person
+            one = {"companies": {saved: "9"}}
+            with redirect_stdout(io.StringIO()): self.assertEqual(hs.follow_names(json.loads(json.dumps(one)), [{"company": n} for n in ranked]), one)
+        self.assertEqual(hs.follow_names({"companies": {"Ridge and Partners": "5"}}, [{"company": "Ridge & Partners LLP"}]), {"companies": {"Ridge & Partners LLP": "5"}})
+        self.assertEqual(hs.follow_names(json.loads(json.dumps(got)), now), got)  # a second run changes nothing
+
     def test_completed_task_left_alone(self):
         f = Fake()
         ids = self.run_apply(f, {"companies": {}, "deals": {}, "tasks": {}})

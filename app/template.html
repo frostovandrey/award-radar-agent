@@ -587,7 +587,7 @@ function openDrawer(rank, from){
         <li>Est. bids = weighted wins / win rate ${AS.bt_win_rate.value} (guess).</li>
         ${B ? `<li>Outsourced bids = est. bids x ${AS.bt_outsourced_share.value} (guess). Deal = outsourced bids x £${N(AS.bt_price_per_bid.value)} a bid (guess).</li><li>Est. writers ${a.est_writers} = bids / ${AS.bt_bids_per_writer.value} a writer a year (guess); sets the team band.</li>`
           : `<li>Est. writers = bids / ${AS.bt_bids_per_writer.value} bids per writer a year (guess), capped at ${AS.bt_cap.value}.</li><li>Seats = writers, minimum ${AS.bt_min_seats.value} (unconfirmed). Deal = seats x £${N(AS.bt_price_per_seat.value)} a seat a year (guess).</li>`}
-        ${a.median_bids_received!=null ? `<li>Median bids received on its awards: ${a.median_bids_received} (context, not scored).</li>` : ""}
+        ${a.median_bids_received!=null ? `<li>Median bids received: ${a.median_bids_received}, over ${a.median_bids_awards} Find a Tender award${a.median_bids_awards===1?"":"s"} open to rivals that state it (context, not scored).</li>` : ""}
       </ul>
       <h3>Wins by procedure (${nm.awards_recent} awards in 12m)</h3>
       <table class="mini"><thead><tr><th>Procedure</th><th class="num">Wins</th><th class="num">Weight</th><th class="num">Weighted</th></tr></thead><tbody>
@@ -704,7 +704,7 @@ function renderHow(){
 /* ---------- method ---------- */
 function renderMethod(){
   const ex = A[0], nm = ex.numbers, sc = P.scoring, seller = P.profile.seller;
-  const guessSrc = {bt_eff_calloff:"Independent review, 13 December 2026: resellers were over-estimated at a higher weight", bt_eff_unknown:"Own judgement; about 5,300 Contracts Finder awards are Other or Not specified", bt_win_rate:"Enable UK benchmarks, 0.30 to 0.42 (research/bid-team-signals.md)", bt_bids_per_writer:"No UK source exists; plausible range 8 to 20 (bid-team.md)", bt_cap:"Sanity cap, no source", bt_min_seats:"Inventive.ai, unconfirmed (research/bid-team-signals.md). Replace with the AE's real minimum", bt_price_per_seat:"Competitor price estimates, GBP 4,000-4,800, third-party. Replace with the real list price"};
+  const guessSrc = {bt_eff_calloff:"Independent review, 13 December 2026: resellers were over-estimated at a higher weight", bt_eff_unknown:"Own judgement; thousands of Contracts Finder awards are Other or Not specified", bt_win_rate:"Enable UK benchmarks, 0.30 to 0.42 (research/bid-team-signals.md)", bt_bids_per_writer:"No UK source exists; plausible range 8 to 20 (bid-team.md)", bt_cap:"Sanity cap, no source", bt_min_seats:"Inventive.ai, unconfirmed (research/bid-team-signals.md). Replace with the AE's real minimum", bt_price_per_seat:"Competitor price estimates, GBP 4,000-4,800, third-party. Replace with the real list price"};
   const isG = r => /guess|unconfirmed/i.test(r.note);
   const fmt = r => r.value >= 1000 ? N(r.value) : r.value;
   const secs = [...new Set(sc.map(r => r.section))];
@@ -747,7 +747,7 @@ deal    = seats x GBP ${N(W("bt_price_per_seat"))} a year`}</div>
     <li>Wins count notices, so one framework place counts as one win even though it can lead to many call-offs.</li>
     <li>Private-sector bids are invisible in public data, so the estimate is a floor for companies that also sell to the private sector.</li>
     <li>Bids per writer differs a lot between a 10-page and a 300-page bid.</li>
-    <li>Procedure labels are messy: about 5,300 Contracts Finder awards are Other or Not specified, and an independent review on 13 December 2026 found reseller call-offs over-estimated, so they now count for a tenth.</li>
+    <li>Procedure labels are messy: thousands of Contracts Finder awards are Other or Not specified, and an independent review on 13 December 2026 found reseller call-offs over-estimated, so they now count for a tenth.</li>
     <li>Company size (Companies House) and hiring ads are not used yet. Adzuna job data is not licensed for prospecting (research/bid-team-signals.md).</li>
     <li>Growth needs two years of cached awards; with one year it saturates for everyone (profiles/README.md).</li>
     <li>Money figures are estimates, not quotes. The price is a market guess, not the ${esc(seller)} price list.</li></ul></div>

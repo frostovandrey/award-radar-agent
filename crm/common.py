@@ -77,5 +77,11 @@ def write_json(path, obj):
     Path(path).write_text(json.dumps(obj, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
+def norm(name):
+    """Company name without its spelling: capitals, punctuation and legal form do not count (same rule as fetch_and_score.norm_name)."""
+    n = re.sub(r"[^a-z0-9 ]+", " ", name.lower().replace("&", " and "))
+    return re.sub(r"\s+|\b(ltd|limited|plc|llp)\b", "", n)
+
+
 def slug(s):
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
