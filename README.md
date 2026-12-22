@@ -44,7 +44,7 @@ Data up to 21 December 2026:
 | Accounts ranked | 50, split evenly across 7 salespeople |
 | Top 3 | Softcat, Phoenix Software, WSP UK |
 | Estimated value of the 50 | about £1.3m a year (a model built on assumptions, see below) |
-| Pushed to my own HubSpot (run of 14 December) | 44 companies, 44 deals, 44 tasks. The other 6 are left out on purpose, so that a sales team could compare results with and without the agent |
+| Pushed to my own HubSpot | 45 companies, 45 deals, 45 tasks. The other 5 are left out on purpose, so that a sales team could compare results with and without the agent |
 
 Click any account in the dashboard to see why it ranks where it does:
 
